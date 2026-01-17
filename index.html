@@ -1,108 +1,1418 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-    <title>個人網頁</title>
-    <link rel="stylesheet" type="text/css" href="css/styles.css">
-    <script src="https://kit.fontawesome.com/2a5ec4a7f9.js" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曾柏瑜 - Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient-1: #000000;
+            --bg-gradient-2: #1a1a1a;
+            --bg-gradient-3: #000000;
+            --glass-bg: rgba(40, 40, 40, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 255, 255, 0.05);
+            --text-primary: #f5f5f5;
+            --text-secondary: rgba(168, 168, 168, 0.9);
+            --shadow: rgba(0, 0, 0, 0.5);
+            --blur-amount: 40px;
+        }
+
+        body.light-mode {
+            --bg-gradient-1: #ffffff;
+            --bg-gradient-2: #f5f5f5;
+            --bg-gradient-3: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(209, 209, 214, 0.3);
+            --glass-highlight: rgba(255, 255, 255, 0.8);
+            --text-primary: #262626;
+            --text-secondary: #8e8e8e;
+            --shadow: rgba(31, 38, 135, 0.07);
+            --blur-amount: 40px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: radial-gradient(circle at 10% 20%, rgba(60, 20, 40, 0.6) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(20, 40, 60, 0.6) 0%, transparent 40%),
+                        linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hide custom cursor elements */
+        .cursor-dot,
+        .cursor-ring {
+            display: none;
+        }
+
+        body.light-mode {
+            background: radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.4) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(180, 220, 255, 0.4) 0%, transparent 40%),
+                        linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            padding-bottom: 6rem;
+        }
+
+        /* Bottom Navigation Bar - iOS style capsule */
+        .bottom-nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.6rem 1rem;
+            box-shadow: 0 8px 32px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight),
+                        0 0 0 1px rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.5s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bottom-nav:hover {
+            transform: translateX(-50%) scale(1.08);
+            box-shadow: 0 12px 40px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight),
+                        0 0 0 1px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .nav-item {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.4rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.15);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-item:active {
+            transform: scale(1.1);
+        }
+
+        body.light-mode .nav-item:hover {
+            background: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            opacity: 0.9;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--glass-border);
+            margin: 0 0.3rem;
+        }
+
+        .nav-divider-major {
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                var(--glass-border) 20%, 
+                var(--text-secondary) 50%, 
+                var(--glass-border) 80%, 
+                transparent 100%);
+            margin: 0 0.5rem;
+            opacity: 0.6;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        #homeBtn svg {
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 舊的 Theme Toggle 樣式移除 */
+        .theme-toggle-old {
+            display: none;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .theme-toggle i {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            display: inline-block;
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-primary);
+        }
+
+        /* Header Section */
+        .header-card {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight);
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--glass-border);
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            box-shadow: 0 12px 32px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 16px 40px var(--shadow);
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(180, 60, 120, 1) 0%, rgba(60, 120, 180, 1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.2rem;
+        }
+
+        body.light-mode .title {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 1) 0%, rgba(80, 140, 200, 1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .email {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .email-icon {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: var(--text-secondary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Education Section */
+        .education-container {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight);
+            animation: fadeInUp 0.6s ease 0.15s both;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(0, 0, 0, 0.02) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            gap: 2rem;
+        }
+
+        body:not(.light-mode) .education-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+        }
+
+        .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .education-content {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            align-items: center;
+        }
+
+        .education-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .education-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .education-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .education-degree {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .education-school {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .education-major {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .education-year {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        body:not(.light-mode) .education-year {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* About Me Section */
+        .about-container {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight);
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Projects Page */
+        .projects-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(60, 20, 40, 0.6) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(20, 40, 60, 0.6) 0%, transparent 40%),
+                        linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            background-attachment: fixed;
+            overflow-y: auto;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        body.light-mode .projects-page {
+            background: radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.4) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(180, 220, 255, 0.4) 0%, transparent 40%),
+                        linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            background-attachment: fixed;
+        }
+
+        .projects-page.active {
+            display: block;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(180, 60, 120, 0.2) 0%, rgba(120, 90, 150, 0.15) 50%, rgba(60, 120, 180, 0.2) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid rgba(180, 60, 120, 0.4);
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(120, 90, 150, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        body.light-mode .back-button {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 0.15) 0%, rgba(140, 110, 170, 0.1) 50%, rgba(80, 140, 200, 0.15) 100%);
+            border: 1px solid rgba(200, 80, 140, 0.4);
+            box-shadow: 0 4px 16px rgba(140, 110, 170, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 0 8px 24px rgba(120, 90, 150, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(120, 90, 150, 0.6);
+            background: linear-gradient(135deg, rgba(180, 60, 120, 0.3) 0%, rgba(120, 90, 150, 0.25) 50%, rgba(60, 120, 180, 0.3) 100%);
+        }
+
+        body.light-mode .back-button:hover {
+            box-shadow: 0 8px 24px rgba(140, 110, 170, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border-color: rgba(140, 110, 170, 0.6);
+            background: linear-gradient(135deg, rgba(200, 80, 140, 0.25) 0%, rgba(140, 110, 170, 0.2) 50%, rgba(80, 140, 200, 0.25) 100%);
+        }
+
+        .back-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Skills Section */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem 0;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, rgba(180, 60, 120, 0.6) 20%, rgba(120, 90, 150, 1) 50%, rgba(60, 120, 180, 0.6) 80%, transparent 100%);
+            border-radius: 2px;
+        }
+
+        body.light-mode .section-title::after {
+            background: linear-gradient(90deg, transparent 0%, rgba(200, 80, 140, 0.6) 20%, rgba(140, 110, 170, 1) 50%, rgba(80, 140, 200, 0.6) 80%, transparent 100%);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(180, 60, 120, 0.3) 10%, rgba(120, 90, 150, 0.5) 30%, rgba(90, 105, 165, 0.5) 50%, rgba(60, 120, 180, 0.5) 70%, rgba(60, 120, 180, 0.3) 90%, transparent 100%);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: -3.5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, rgba(180, 60, 120, 1) 0%, rgba(60, 120, 180, 1) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(120, 90, 150, 0.6);
+        }
+
+        body.light-mode .section-divider {
+            background: linear-gradient(90deg, transparent 0%, rgba(200, 80, 140, 0.3) 10%, rgba(140, 110, 170, 0.5) 30%, rgba(110, 125, 185, 0.5) 50%, rgba(80, 140, 200, 0.5) 70%, rgba(80, 140, 200, 0.3) 90%, transparent 100%);
+        }
+
+        body.light-mode .section-divider::before {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 1) 0%, rgba(80, 140, 200, 1) 100%);
+            box-shadow: 0 0 12px rgba(140, 110, 170, 0.6);
+        }
+
+        .skills-container {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight);
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .skill-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(180, 60, 120, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(180, 60, 120, 0.15) 0%, rgba(120, 90, 150, 0.1) 50%, rgba(60, 120, 180, 0.15) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        body.light-mode .skill-tag {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.3) 100%);
+            border: 1px solid rgba(200, 80, 140, 0.3);
+        }
+
+        body.light-mode .skill-tag::before {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 0.15) 0%, rgba(140, 110, 170, 0.1) 50%, rgba(80, 140, 200, 0.15) 100%);
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(120, 90, 150, 0.4);
+            border-color: rgba(120, 90, 150, 0.6);
+            color: var(--text-primary);
+        }
+
+        .skill-tag:hover::before {
+            opacity: 1;
+        }
+
+        body.light-mode .skill-tag:hover {
+            box-shadow: 0 6px 16px rgba(140, 110, 170, 0.3);
+            border-color: rgba(140, 110, 170, 0.6);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(180, 60, 120, 0.08) 0%, rgba(120, 90, 150, 0.05) 50%, rgba(60, 120, 180, 0.08) 100%);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            border: 1px solid rgba(180, 60, 120, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(120, 90, 150, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(180, 60, 120, 0.15) 0%, rgba(120, 90, 150, 0.1) 50%, rgba(60, 120, 180, 0.15) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .project-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        body.light-mode .project-card {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 0.08) 0%, rgba(140, 110, 170, 0.05) 50%, rgba(80, 140, 200, 0.08) 100%);
+            border: 1px solid rgba(200, 80, 140, 0.3);
+            box-shadow: 0 8px 32px rgba(140, 110, 170, 0.15),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        body.light-mode .project-card::before {
+            background: linear-gradient(135deg, rgba(200, 80, 140, 0.12) 0%, rgba(140, 110, 170, 0.08) 50%, rgba(80, 140, 200, 0.12) 100%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(120, 90, 150, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(120, 90, 150, 0.6);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        body.light-mode .project-card:hover {
+            box-shadow: 0 16px 48px rgba(140, 110, 170, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border-color: rgba(140, 110, 170, 0.6);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-icon {
+            width: 28px;
+            height: 28px;
+            fill: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(30, 30, 30, 0.7) 100%);
+            backdrop-filter: blur(50px) saturate(180%);
+            -webkit-backdrop-filter: blur(50px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 700px;
+            box-shadow: 0 16px 64px var(--shadow),
+                        inset 0 1px 0 var(--glass-highlight);
+            animation: slideIn 0.4s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        body.light-mode .modal-content {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(255, 255, 255, 0.7) 100%);
+        }
+
+        .close {
+            color: var(--text-secondary);
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .modal-title-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .modal p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .modal li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+        }
+
+        .modal-tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .modal-tech-tag {
+            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(0, 149, 246, 0.08) 100%);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(0, 149, 246, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                        0 2px 8px rgba(0, 149, 246, 0.1);
+        }
+
+        .modal-tech-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                        0 4px 12px rgba(0, 149, 246, 0.2);
+            border-color: rgba(0, 149, 246, 0.4);
+        }
+
+        body.light-mode .modal-tech-tag {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(0, 149, 246, 0.05) 100%);
+            border: 1px solid rgba(0, 149, 246, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        /* Footer - 隱藏原本的 footer */
+        .footer {
+            display: none;
+        }
+
+        .footer-old {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--glass-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header-card {
+                padding: 2rem;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% 1rem;
+                padding: 2rem;
+            }
+
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
+    <!-- Bottom Navigation Bar -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <div class="nav-item" id="homeBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="nav-label">Home</span>
+        </div>
+        
+        <div class="nav-divider"></div>
+        
+        <div class="nav-item" id="projectsBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="nav-label">Projects</span>
+        </div>
+        
+        <div class="nav-divider"></div>
+        
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span class="nav-label">LinkedIn</span>
+        </a>
+        
+        <div class="nav-divider"></div>
+        
+        <a href="https://github.com/a32751342" target="_blank" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span class="nav-label">GitHub</span>
+        </a>
+        
+        <div class="nav-divider nav-divider-major"></div>
+        
+        <div class="nav-item" id="themeToggle">
+            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="nav-label">Theme</span>
+        </div>
+    </div>
+
     <div class="container">
-        <div class="content-wrapper">
-            <div class="sidebar">
-                <img src="assets/1111.gif" alt="Profile Picture">
-                <h2>曾柏瑜</h2>
-                <p>南臺科技大學 資訊工程系</p>
-                <div class="separator"></div>
-                <div class="contact-info">
-                    <span class="contact-icon"><i class="fas fa-envelope" style="color: #ffdb70;"></i></span>
-                    <div>
-                        <span class="contact-label">EMAIL</span>
-                        <p><a href="mailto:zxc1112508@gmail.com">zxc1112508@gmail.com</a></p>
+        <!-- Header -->
+        <div class="header-card">
+            <img src="https://ui-avatars.com/api/?name=Po+Yu+Tseng&size=180&background=b43c78&color=fff&bold=true&format=svg" alt="Profile Picture" class="profile-image">
+            <h1 class="name">曾柏瑜</h1>
+            <p class="title">Computer Science Graduate Student</p>
+            <p class="bio">
+                專注於電腦視覺與運動科學分析，致力於開發創新的視覺分析系統。<br>
+                相信技術應該服務於人，期待與更多夥伴合作打造優秀產品。
+            </p>
+            <p class="email">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="email-icon">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec9583999ec289818d8580ac89948d819c8089c28f8381">[email&#160;protected]</a>
+            </p>
+        </div>
+
+        <!-- Education Section -->
+        <h2 class="section-title">Education</h2>
+        <div class="education-container">
+            <div class="education-item">
+                <div class="education-content">
+                    <div class="education-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="education-info">
+                        <div class="education-degree">碩士 Master's Degree</div>
+                        <div class="education-school">南臺科技大學</div>
+                        <div class="education-major">資訊工程學系</div>
                     </div>
                 </div>
-                <div class="contact-info">
-                    <span class="contact-icon"><i class="fas fa-map-marker-alt" style="color: #ffdb70;"></i></span>
-                    <div>
-                        <span class="contact-label">居住地</span>
-                        <p>Taichung, Taiwan</p>
+                <div class="education-year">2024 - 2026</div>
+            </div>
+            
+            <div class="education-item">
+                <div class="education-content">
+                    <div class="education-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
                     </div>
+                    <div class="education-info">
+                        <div class="education-degree">學士 Bachelor's Degree</div>
+                        <div class="education-school">南臺科技大學</div>
+                        <div class="education-major">資訊工程學系</div>
+                    </div>
+                </div>
+                <div class="education-year">2020 - 2024</div>
+            </div>
+        </div>
+
+        <!-- Section Divider -->
+        <div class="section-divider"></div>
+
+        <!-- Skills -->
+        <h2 class="section-title">Expertise & Technologies</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                    Expertise
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">Deep Learning</span>
+                    <span class="skill-tag">Sports Analytics</span>
                 </div>
             </div>
 
-            <div class="main-content">
-                <div class="menu">
-                    <a href="#about" class="selected">About</a>
-                    <a href="#project">Project</a>
-                    <a href="#contact">Contact</a>
+            <div class="skill-category">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                    Programming Languages
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C++</span>
                 </div>
+            </div>
 
-                <div id="about" class="content">
-                    <h2>About</h2>
-                    <p>My name is 曾柏瑜 studying in the Southern Taiwan University of Science and Technology. My interest is in programming, especially in the field of AI and computer vision and I would like to work in an information related field.</p>
-                    <h2>Pogramming Languages</h2>
-                    <div class="programming-languages">
-                        <div class="language">
-                            <span class="language-icon"><i class="fas fa-code" style="color: #ffdb70;"></i></span>
-                            <span class="language-name">Python</span>
-                        </div>
-                        <div class="language">
-                            <span class="language-icon"><i class="fas fa-code" style="color: #ffdb70;"></i></span>
-                            <span class="language-name">C</span>
-                        </div>
-                        <div class="language">
-                            <span class="language-icon"><i class="fas fa-code" style="color: #ffdb70;"></i></span>
-                            <span class="language-name">C++</span>
-                        </div>
-                    </div>
-                    <h2>Field</h2>
-                    <div class="fields">
-                        <div class="field">
-                            <span class="field-icon"><i class="fas fa-robot" style="color: #ffdb70;"></i></span>
-                            <span class="field-name">Machine Learning</span>
-                        </div>
-                        <div class="field">
-                            <span class="field-icon"><i class="fas fa-brain" style="color: #ffdb70;"></i></span>
-                            <span class="field-name">Deep Learning</span>
-                        </div>
-                        <div class="field">
-                            <span class="field-icon"><i class="fas fa-eye" style="color: #ffdb70;"></i></span>
-                            <span class="field-name">Computer Vision</span>
-                        </div>
-                    </div>
+            <div class="skill-category">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                    Frameworks & Tools
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">OpenCV</span>
+                    <span class="skill-tag">YOLO</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">PyQt</span>
                 </div>
+            </div>
 
-                <div id="project" class="content hidden">
-                    <h2>Project</h2>
-                </div>
-
-                <div id="contact" class="content hidden">
-                    <h2>Contact</h2>
-                    <div class="contact-info">
-                        <span class="contact-icon"><i class="fas fa-envelope" style="color: #ffdb70;"></i></span>
-                        <div>
-                            <span class="contact-label">個人EMAIL</span>
-                            <p><a href="mailto:zxc1112508@gmail.com">zxc1112508@gmail.com</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-info">
-                        <span class="contact-icon"><i class="fas fa-envelope" style="color: #ffdb70;"></i></span>
-                        <div>
-                            <span class="contact-label">學校EMAIL</span>
-                            <p><a href="mailto:4a9g0067@office.stust.edu.tw">4a9g0067@office.stust.edu.tw</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-info">
-                        <span class="contact-icon"><i class="fa-brands fa-discord" style="color: #ffdb70;"></i></span>
-                        <div>
-                            <span class="contact-label">Discord</span>
-                            <p><a href="https://discord.com/users/514426689913356288">yu_0715</a></p>
-                        </div>
-                    </div>
+            <div class="skill-category">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    Other Skills
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Real-time Processing</span>
+                    <span class="skill-tag">3D Reconstruction</span>
+                    <span class="skill-tag">Signal Processing</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="js/script.js"></script>
+    <!-- Projects Page Container -->
+    <div class="projects-page" id="projectsPage">
+        <div class="container">
+            <!-- Back to Home Button -->
+            <div class="back-button" id="backBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                <span>返回首頁</span>
+            </div>
+
+            <!-- Projects -->
+            <h2 class="section-title">專案作品</h2>
+            <div class="projects-grid">
+            <div class="project-card" onclick="openModal('project1')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>棒球揮棒分析系統</h3>
+                <p>使用電腦視覺技術分析棒球揮棒動作，計算擊球速度、發射角度等關鍵數據。</p>
+            </div>
+
+            <div class="project-card" onclick="openModal('project2')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>即時物體追蹤系統</h3>
+                <p>基於 YOLO 模型的高速物體偵測與追蹤系統，支援多目標同時追蹤。</p>
+            </div>
+
+            <div class="project-card" onclick="openModal('project3')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>影像分析平台</h3>
+                <p>整合多種影像處理演算法的視覺化分析平台，提供完整的數據分析工具。</p>
+            </div>
+
+            <div class="project-card" onclick="openModal('project4')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>3D 軌跡重建</h3>
+                <p>從 2D 影片中重建 3D 物體運動軌跡，應用於運動科學分析。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="project1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('project1')">&times;</span>
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                棒球揮棒分析系統
+            </h2>
+            
+            <h3>專案目的</h3>
+            <p>開發類似 MLB Statcast 的棒球揮棒分析系統，透過電腦視覺技術精確追蹤球棒與球的運動軌跡，計算擊球速度、發射角度、揮棒傾斜角等關鍵數據，協助選手改善擊球技術。</p>
+            
+            <h3>使用技術</h3>
+            <div class="modal-tech-tags">
+                <span class="modal-tech-tag">Python</span>
+                <span class="modal-tech-tag">OpenCV</span>
+                <span class="modal-tech-tag">YOLO</span>
+                <span class="modal-tech-tag">PyQt6</span>
+                <span class="modal-tech-tag">240 FPS</span>
+            </div>
+            
+            <h3>專案成果</h3>
+            <img src="https://via.placeholder.com/600x400?text=Baseball+Analysis+Demo" alt="Project Demo" class="project-image">
+            <p>成功實現即時球棒傾斜角度計算、球棒與球接觸點偵測、擋球速度與發射角度分析，精準度達 95% 以上。系統已應用於實際訓練場景，協助多位選手提升擊球表現。</p>
+        </div>
+    </div>
+
+    <div id="project2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('project2')">&times;</span>
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                即時物體追蹤系統
+            </h2>
+            
+            <h3>專案目的</h3>
+            <p>建立高效能的即時物體偵測與追蹤系統，能夠同時追蹤多個目標物體，應用於運動分析、監控系統等領域。</p>
+            
+            <h3>使用技術</h3>
+            <div class="modal-tech-tags">
+                <span class="modal-tech-tag">YOLOv8</span>
+                <span class="modal-tech-tag">OpenCV</span>
+                <span class="modal-tech-tag">Multi-object Tracking</span>
+                <span class="modal-tech-tag">CUDA</span>
+                <span class="modal-tech-tag">Python</span>
+            </div>
+            
+            <h3>專案成果</h3>
+            <img src="https://via.placeholder.com/600x400?text=Object+Tracking+Demo" alt="Project Demo" class="project-image">
+            <p>達成 60 FPS 即時追蹤效能，支援同時追蹤 20+ 個物體，追蹤精準度達 92%，成功應用於實際專案中。</p>
+        </div>
+    </div>
+
+    <div id="project3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('project3')">&times;</span>
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                影像分析平台
+            </h2>
+            
+            <h3>專案目的</h3>
+            <p>開發整合式影像分析平台，提供多種影像處理工具與視覺化分析功能，讓使用者能快速進行影片分析與數據萃取。</p>
+            
+            <h3>使用技術</h3>
+            <div class="modal-tech-tags">
+                <span class="modal-tech-tag">PyQt6</span>
+                <span class="modal-tech-tag">OpenCV</span>
+                <span class="modal-tech-tag">Matplotlib</span>
+                <span class="modal-tech-tag">HTML/Bootstrap</span>
+                <span class="modal-tech-tag">SQLite</span>
+            </div>
+            
+            <h3>專案成果</h3>
+            <img src="https://via.placeholder.com/600x400?text=Analysis+Platform+Demo" alt="Project Demo" class="project-image">
+            <p>建立完整的影像分析工作流程，從影片匯入、處理、分析到報表輸出全自動化，大幅提升分析效率 70%。</p>
+        </div>
+    </div>
+
+    <div id="project4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('project4')">&times;</span>
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                3D 軌跡重建
+            </h2>
+            
+            <h3>專案目的</h3>
+            <p>從單一 2D 影片中重建物體的 3D 運動軌跡，應用於運動科學分析與生物力學研究。</p>
+            
+            <h3>使用技術</h3>
+            <div class="modal-tech-tags">
+                <span class="modal-tech-tag">單目深度估計</span>
+                <span class="modal-tech-tag">MATLAB</span>
+                <span class="modal-tech-tag">Python</span>
+                <span class="modal-tech-tag">機器學習</span>
+                <span class="modal-tech-tag">物理模型優化</span>
+            </div>
+            
+            <h3>專案成果</h3>
+            <img src="https://via.placeholder.com/600x400?text=3D+Reconstruction+Demo" alt="Project Demo" class="project-image">
+            <p>成功從 2D 影片重建 3D 軌跡，誤差控制在 5% 以內，為運動分析提供更準確的空間資訊。</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+        
+        toggleBtn.addEventListener('click', function() {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                // Sun icon for light mode
+                themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+                themeIcon.setAttribute('stroke', 'currentColor');
+                themeIcon.setAttribute('stroke-width', '2');
+                themeIcon.setAttribute('stroke-linecap', 'round');
+                themeIcon.setAttribute('stroke-linejoin', 'round');
+                themeIcon.setAttribute('fill', 'none');
+            } else {
+                // Moon icon for dark mode
+                themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+                themeIcon.removeAttribute('stroke');
+                themeIcon.removeAttribute('stroke-width');
+                themeIcon.removeAttribute('stroke-linecap');
+                themeIcon.removeAttribute('stroke-linejoin');
+                themeIcon.setAttribute('fill', 'currentColor');
+            }
+        });
+
+        // Home Button - Scroll to Top
+        const homeBtn = document.getElementById('homeBtn');
+        if (homeBtn) {
+            homeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                // 如果在專案頁面，先關閉專案頁面
+                if (projectsPage && projectsPage.classList.contains('active')) {
+                    projectsPage.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Projects Button - Navigate to Projects Page
+        const projectsBtn = document.getElementById('projectsBtn');
+        const projectsPage = document.getElementById('projectsPage');
+        const backBtn = document.getElementById('backBtn');
+
+        if (projectsBtn && projectsPage) {
+            projectsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                projectsPage.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                window.scrollTo(0, 0);
+            });
+        }
+
+        // Back Button - Return to Home
+        if (backBtn && projectsPage) {
+            backBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                projectsPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.getElementsByClassName('modal');
+                for (let modal of modals) {
+                    modal.style.display = 'none';
+                }
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
 </body>
 </html>
