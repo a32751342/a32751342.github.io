@@ -49,12 +49,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Hide custom cursor elements */
-        .cursor-dot,
-        .cursor-ring {
-            display: none;
-        }
-
         body.light-mode {
             background: radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.4) 0%, transparent 40%),
                         radial-gradient(circle at 90% 80%, rgba(180, 220, 255, 0.4) 0%, transparent 40%),
@@ -183,11 +177,6 @@
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
-        }
-
-        /* 舊的 Theme Toggle 樣式移除 */
-        .theme-toggle-old {
-            display: none;
         }
 
         .theme-toggle:hover {
@@ -394,32 +383,6 @@
 
         body:not(.light-mode) .education-year {
             background: rgba(255, 255, 255, 0.08);
-        }
-
-        /* About Me Section */
-        .about-container {
-            background: linear-gradient(135deg, var(--glass-highlight) 0%, var(--glass-bg) 100%);
-            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 32px var(--shadow),
-                        inset 0 1px 0 var(--glass-highlight);
-            animation: fadeInUp 0.6s ease 0.1s both;
-        }
-
-        .about-text {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            text-align: justify;
-        }
-
-        .about-text:last-child {
-            margin-bottom: 0;
         }
 
         /* Projects Page */
@@ -848,20 +811,6 @@
             box-shadow: 0 4px 16px var(--shadow);
         }
 
-        /* Footer - 隱藏原本的 footer */
-        .footer {
-            display: none;
-        }
-
-        .footer-old {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
-        }
-
-
-
         /* Animations */
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -939,10 +888,6 @@
     </style>
 </head>
 <body>
-    <!-- Bottom Navigation Bar -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
-    
     <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
         <div class="nav-item" id="homeBtn">
