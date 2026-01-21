@@ -1,0 +1,20 @@
+# Claude Code directory
+.claude/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules (if you add npm later)
+node_modules/
+
+# Environment files
+.env
+.env.local
