@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoYu Tseng</title>
+    <title>Po-Yu Tseng | Computer Vision & Sports Analytics Researcher</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Po-Yu Tseng (曾柏瑜) - Computer Science Graduate Student specializing in Computer Vision and Sports Analytics. Research focus on baseball swing analysis using deep learning.">
+    <meta name="keywords" content="Po-Yu Tseng, Computer Vision, Sports Analytics, Baseball Analysis, Deep Learning, YOLO, OpenCV, STUST">
+    <meta name="author" content="Po-Yu Tseng">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Po-Yu Tseng | CV & Sports Analytics Researcher">
+    <meta property="og:description" content="Computer Science Graduate Student specializing in Computer Vision and Sports Analytics.">
+    <meta property="og:url" content="https://a32751342.github.io">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
 
     <style>
         * {
@@ -13,258 +27,213 @@
         }
 
         :root {
-            /* Professional Tech Color Palette */
-            --bg-gradient-1: #030712;
-            --bg-gradient-2: #0f172a;
-            --bg-gradient-3: #030712;
-            --glass-bg: rgba(30, 41, 59, 0.5);
-            --glass-border: rgba(148, 163, 184, 0.15);
-            --glass-highlight: rgba(255, 255, 255, 0.08);
-            --text-primary: #f1f5f9;
-            --text-secondary: rgba(148, 163, 184, 0.95);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --blur-amount: 40px;
-            /* Updated accent colors - Cyan/Blue/Purple for tech feel */
-            --accent-cyan: rgba(6, 182, 212, 1);
-            --accent-purple: rgba(139, 92, 246, 1);
-            --accent-blue: rgba(59, 130, 246, 1);
-            /* Legacy aliases for compatibility */
-            --accent-pink: var(--accent-cyan);
-            --bg-dark-overlay: radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 45%),
-                              radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 45%),
-                              linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-            --bg-light-overlay: radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
-                               radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
-                               linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            /* Clean Professional Color Palette */
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #111113;
+            --bg-card: rgba(24, 24, 27, 0.8);
+            --bg-card-hover: rgba(32, 32, 36, 0.9);
+            --border-subtle: rgba(63, 63, 70, 0.5);
+            --border-accent: rgba(99, 102, 241, 0.5);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-tertiary: #06b6d4;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
         }
 
         body.light-mode {
-            /* Light Mode - Clean & Professional */
-            --bg-gradient-1: #f8fafc;
-            --bg-gradient-2: #f1f5f9;
-            --bg-gradient-3: #f8fafc;
-            --glass-bg: rgba(255, 255, 255, 0.75);
-            --glass-border: rgba(148, 163, 184, 0.25);
-            --glass-highlight: rgba(255, 255, 255, 0.9);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --shadow: rgba(15, 23, 42, 0.08);
-            /* Slightly deeper accent colors for light mode contrast */
-            --accent-cyan: rgba(8, 145, 178, 1);
-            --accent-purple: rgba(124, 58, 237, 1);
-            --accent-blue: rgba(37, 99, 235, 1);
-            --accent-pink: var(--accent-cyan);
-            --bg-light-overlay: radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
-                               radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
-                               linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #f8fafc 100%);
+            --bg-primary: #fafafa;
+            --bg-secondary: #f4f4f5;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card-hover: rgba(255, 255, 255, 1);
+            --border-subtle: rgba(228, 228, 231, 1);
+            --border-accent: rgba(99, 102, 241, 0.4);
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #a1a1aa;
+            --accent-primary: #4f46e5;
+            --accent-secondary: #7c3aed;
+            --accent-tertiary: #0891b2;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
         }
 
-        /* Reusable glassmorphism base */
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px) saturate(150%);
-            -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 24px var(--shadow);
-        }
-
-        body.light-mode .glass-panel {
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-        }
-
-        /* Shared SVG stroke styles */
-        .icon-stroke {
-            fill: none;
-            stroke: var(--text-primary);
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: var(--bg-dark-overlay);
-            background-attachment: fixed;
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
             color: var(--text-primary);
-            transition: all 0.3s ease;
+            line-height: 1.6;
+            transition: background var(--transition-normal), color var(--transition-normal);
         }
 
-        body.light-mode {
-            background: var(--bg-light-overlay);
-            background-attachment: fixed;
-        }
-
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 3rem 2rem 7rem;
-        }
-
-        /* Bottom Navigation Bar */
-        .bottom-nav {
+        /* Scroll Progress */
+        .scroll-progress {
             position: fixed;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            border-radius: 20px;
-            padding: 0.5rem 0.75rem;
-            box-shadow: 0 4px 24px var(--shadow), 0 0 0 1px var(--glass-border);
-            animation: slideUp 0.5s ease;
-            transition: all 0.2s ease;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            z-index: 10001;
         }
 
-        .bottom-nav:hover {
-            transform: translateX(-50%) translateY(-2px);
-            box-shadow: 0 8px 32px var(--shadow), 0 0 0 1px var(--glass-border);
+        /* Main Container */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateX(-50%) translateY(100px); }
-            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* ========== Hero Section ========== */
+        .hero {
+            padding: 3rem 0 2rem;
+            text-align: center;
         }
 
-        .nav-item {
-            width: 52px;
-            height: 52px;
+        .hero-content {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 0.15rem;
-            cursor: pointer;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            color: var(--text-primary);
-            text-decoration: none;
-            padding: 0.3rem;
-        }
-
-        .nav-item:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .nav-item:active {
-            transform: scale(0.95);
-        }
-
-        body.light-mode .nav-item:hover {
-            background: rgba(15, 23, 42, 0.06);
-        }
-
-        .nav-label {
-            font-size: 0.6rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            white-space: nowrap;
-        }
-
-        .nav-divider {
-            width: 1px;
-            height: 24px;
-            background: var(--glass-border);
-            margin: 0 0.3rem;
-        }
-
-        .nav-divider-major {
-            width: 2px;
-            height: 30px;
-            background: linear-gradient(180deg, transparent 0%, var(--glass-border) 20%, var(--text-secondary) 50%, var(--glass-border) 80%, transparent 100%);
-            margin: 0 0.5rem;
-            opacity: 0.6;
-        }
-
-        .nav-item svg {
-            width: 18px;
-            height: 18px;
-            fill: var(--text-primary);
-            flex-shrink: 0;
-        }
-
-        #homeBtn svg {
-            fill: none;
-            stroke: var(--text-primary);
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Header Section */
-        .header-card {
-            border-radius: 24px;
-            padding: 3.5rem 3rem;
-            margin-bottom: 2.5rem;
-            text-align: center;
-            animation: fadeInUp 0.6s ease;
+            gap: 1.5rem;
         }
 
         .profile-image {
-            width: 160px;
-            height: 160px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
-            border: 4px solid var(--glass-border);
-            margin-bottom: 2rem;
+            border: 3px solid var(--border-subtle);
             object-fit: cover;
-            box-shadow: 0 8px 24px var(--shadow);
-            transition: all 0.3s ease;
+            transition: transform var(--transition-normal), border-color var(--transition-normal);
         }
 
         .profile-image:hover {
-            transform: scale(1.03);
-            box-shadow: 0 12px 32px var(--shadow);
+            transform: scale(1.05);
+            border-color: var(--accent-primary);
         }
 
-        .name {
+        .hero-text h1 {
             font-size: 2.25rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             letter-spacing: -0.02em;
         }
 
-        .title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1.5rem;
+        .hero-text .subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
         }
 
-        .bio {
+        .hero-text .bio {
             font-size: 1rem;
-            line-height: 1.7;
             color: var(--text-secondary);
-            margin: 0 auto 2rem;
-            max-width: 520px;
+            max-width: 550px;
+            margin: 0 auto 1.5rem;
         }
 
-        .email {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            margin-bottom: 0;
+        /* Action Buttons */
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ========== Sections ========== */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .email-icon {
-            width: 18px;
-            height: 18px;
-            stroke: var(--text-secondary);
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
         }
 
-        /* Education Section */
-        .education-container {
-            border-radius: 20px;
-            padding: 1.75rem;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.6s ease 0.15s both;
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-primary);
+        }
+
+        /* ========== Card Styles ========== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all var(--transition-normal);
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== Education Section ========== */
+        .education-list {
             display: flex;
             flex-direction: column;
             gap: 1rem;
@@ -273,1234 +242,870 @@
         .education-item {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 1.25rem 1.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            gap: 1.5rem;
-        }
-
-        body.light-mode .education-item {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .education-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(148, 163, 184, 0.25);
-        }
-
-        body.light-mode .education-item:hover {
-            background: rgba(255, 255, 255, 0.8);
+            align-items: flex-start;
+            gap: 1rem;
         }
 
         .education-content {
-            display: flex;
-            gap: 1rem;
             flex: 1;
-            align-items: center;
-        }
-
-        .education-icon {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .education-icon svg {
-            width: 28px;
-            height: 28px;
-        }
-
-        .education-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
         }
 
         .education-degree {
-            font-size: 1rem;
             font-weight: 600;
             color: var(--text-primary);
+            margin-bottom: 0.25rem;
         }
 
         .education-school {
+            color: var(--text-secondary);
             font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-primary);
         }
 
         .education-major {
+            color: var(--text-muted);
             font-size: 0.85rem;
-            color: var(--text-secondary);
         }
 
         .education-year {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
             white-space: nowrap;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 12px;
-            flex-shrink: 0;
         }
 
-        body:not(.light-mode) .education-year {
-            background: rgba(255, 255, 255, 0.08);
+        /* ========== Research Section ========== */
+        .research-card {
+            margin-bottom: 1rem;
         }
 
-        /* Projects Page */
-        .projects-page {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: var(--bg-dark-overlay);
-            background-attachment: fixed;
-            overflow-y: auto;
-            z-index: 1000;
-            animation: fadeIn 0.3s ease;
-        }
-
-        body.light-mode .projects-page {
-            background: var(--bg-light-overlay);
-            background-attachment: fixed;
-        }
-
-        .projects-page.active {
-            display: block;
-        }
-
-        /* Back Button */
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(139, 92, 246, 0.15) 50%, rgba(59, 130, 246, 0.2) 100%);
-            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            border: 1px solid rgba(6, 182, 212, 0.4);
-            border-radius: 50px;
-            padding: 0.8rem 1.5rem;
-            margin-bottom: 2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-            font-size: 1rem;
-            font-weight: 500;
-        }
-
-        body.light-mode .back-button {
-            background: linear-gradient(135deg, rgba(8, 145, 178, 0.15) 0%, rgba(124, 58, 237, 0.1) 50%, rgba(37, 99, 235, 0.15) 100%);
-            border-color: rgba(8, 145, 178, 0.4);
-            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .back-button:hover {
-            transform: translateX(-5px) scale(1.05);
-            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            border-color: rgba(139, 92, 246, 0.6);
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3) 0%, rgba(139, 92, 246, 0.25) 50%, rgba(59, 130, 246, 0.3) 100%);
-        }
-
-        body.light-mode .back-button:hover {
-            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            border-color: rgba(124, 58, 237, 0.6);
-            background: linear-gradient(135deg, rgba(8, 145, 178, 0.25) 0%, rgba(124, 58, 237, 0.2) 50%, rgba(37, 99, 235, 0.25) 100%);
-        }
-
-        .back-button svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Section Title */
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 0 0 1.5rem;
-            text-align: left;
-            position: relative;
-            padding-left: 1rem;
-            letter-spacing: -0.01em;
-        }
-
-        .section-title::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            border-radius: 2px;
-        }
-
-        .section-title::after {
-            display: none;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            border-radius: 20px;
-            padding: 1.75rem;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.6s ease 0.2s both;
-        }
-
-        .skill-category {
-            margin-bottom: 1.75rem;
-        }
-
-        .skill-category:last-child {
+        .research-card:last-child {
             margin-bottom: 0;
         }
 
-        .skill-category h3 {
-            font-size: 1rem;
+        .research-status {
+            display: inline-block;
+            font-size: 0.75rem;
             font-weight: 500;
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
         }
 
-        .category-icon {
-            width: 18px;
-            height: 18px;
-            opacity: 0.7;
+        .status-ongoing {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .status-completed {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-primary);
+        }
+
+        .research-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .research-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .research-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .research-tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            border-radius: 4px;
+        }
+
+        /* ========== Skills Section ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
         }
 
         .skill-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        /* Shared tag styles */
-        .skill-tag,
-        .project-card-tech-tag {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-            backdrop-filter: blur(20px) saturate(150%);
-            -webkit-backdrop-filter: blur(20px) saturate(150%);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 20px;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        body.light-mode .skill-tag,
-        body.light-mode .project-card-tech-tag {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.3) 100%);
-            border-color: rgba(8, 145, 178, 0.3);
+            gap: 0.5rem;
         }
 
         .skill-tag {
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            transition: all var(--transition-fast);
         }
 
         .skill-tag:hover {
-            background: rgba(6, 182, 212, 0.15);
-            border-color: rgba(6, 182, 212, 0.4);
-            color: var(--text-primary);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
         }
 
-        body.light-mode .skill-tag:hover {
-            background: rgba(8, 145, 178, 0.1);
-            border-color: rgba(8, 145, 178, 0.4);
-        }
-
-        .project-card-tech-tag {
-            padding: 0.4rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.75rem;
-        }
-
-        /* Projects Section */
+        /* ========== Projects Section ========== */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.6s ease 0.4s both;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
         }
 
         .project-card {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(139, 92, 246, 0.05) 50%, rgba(59, 130, 246, 0.08) 100%);
-            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 20px;
-            padding: 2rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(59, 130, 246, 0.15) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 0;
-        }
-
-        .project-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        body.light-mode .project-card {
-            background: rgba(255, 255, 255, 0.7);
-            border-color: rgba(148, 163, 184, 0.3);
-            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
-        }
-
-        body.light-mode .project-card::before {
-            background: linear-gradient(135deg, rgba(8, 145, 178, 0.08) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(37, 99, 235, 0.08) 100%);
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.25);
-            border-color: rgba(6, 182, 212, 0.5);
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        body.light-mode .project-card:hover {
-            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.15);
-            border-color: rgba(8, 145, 178, 0.5);
         }
 
         .project-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+            font-weight: 600;
             color: var(--text-primary);
+            margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .project-icon {
-            width: 24px;
-            height: 24px;
-            fill: var(--text-primary);
-            flex-shrink: 0;
-            opacity: 0.8;
+        .project-card h3 svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-primary);
         }
 
         .project-card p {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            line-height: 1.6;
+            flex: 1;
             margin-bottom: 1rem;
         }
 
-        .project-card-tech-tags {
+        .project-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: auto;
+            gap: 0.4rem;
         }
 
-        /* Modal */
+        .project-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        /* ========== Modal ========== */
         .modal {
             display: none;
             position: fixed;
             z-index: 2000;
             inset: 0;
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-            animation: fadeIn 0.3s ease;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease;
         }
 
         .modal-content {
-            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(30, 30, 30, 0.7) 100%);
-            backdrop-filter: blur(50px) saturate(180%);
-            -webkit-backdrop-filter: blur(50px) saturate(180%);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             margin: 5% auto;
-            padding: 3rem;
-            border-radius: 30px;
-            max-width: 700px;
-            box-shadow: 0 16px 64px var(--shadow), inset 0 1px 0 var(--glass-highlight);
-            animation: slideIn 0.4s ease;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 650px;
             max-height: 80vh;
             overflow-y: auto;
+            animation: slideIn 0.3s ease;
         }
 
-        body.light-mode .modal-content {
-            background: linear-gradient(135deg, var(--glass-highlight) 0%, rgba(255, 255, 255, 0.7) 100%);
-        }
-
-        .close {
-            color: var(--text-secondary);
-            float: right;
-            font-size: 2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .close:hover {
-            color: var(--text-primary);
-            transform: rotate(90deg);
-        }
-
-        .modal h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
+        .modal-header {
             display: flex;
-            align-items: center;
-            gap: 0.8rem;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
         }
 
-        .modal-title-icon {
-            width: 32px;
-            height: 32px;
-            fill: var(--text-primary);
-            flex-shrink: 0;
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all var(--transition-fast);
+        }
+
+        .close-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
         }
 
         .modal h3 {
-            font-size: 1.3rem;
-            margin: 1.5rem 0 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
             color: var(--text-primary);
+            margin: 1.25rem 0 0.5rem;
         }
 
         .modal p {
-            font-size: 1rem;
-            line-height: 1.8;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
+            font-size: 0.95rem;
         }
 
         .modal ul {
             list-style: none;
-            padding-left: 0;
+            padding: 0;
         }
 
         .modal li {
-            padding: 0.5rem 0 0.5rem 1.5rem;
+            padding: 0.4rem 0 0.4rem 1.25rem;
             color: var(--text-secondary);
             position: relative;
         }
 
         .modal li::before {
-            content: "\25B8";
+            content: "→";
             position: absolute;
             left: 0;
+            color: var(--accent-primary);
         }
 
         .project-image {
             width: 100%;
-            border-radius: 15px;
+            border-radius: 8px;
             margin: 1rem 0;
-            box-shadow: 0 4px 16px var(--shadow);
+            border: 1px solid var(--border-subtle);
         }
 
-        /* Animations */
+        /* ========== Bottom Navigation ========== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 0.5rem 0.75rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--bg-secondary);
+            color: var(--accent-primary);
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-subtle);
+            margin: 0 0.25rem;
+        }
+
+        /* ========== Animations ========== */
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-50px); }
+            from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Cursor Follow Effect - Subtle glow */
-        .cursor-glow {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 9998;
-            transform: translate(-50%, -50%);
-            transition: opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        body.light-mode .cursor-glow {
-            background: radial-gradient(circle, rgba(8, 145, 178, 0.05) 0%, transparent 60%);
-        }
-
-        /* Scroll Progress Indicator */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-purple) 50%, var(--accent-blue) 100%);
-            z-index: 10000;
-            transition: width 0.1s ease;
-        }
-
-        /* Parallax elements */
-        .parallax-bg {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .parallax-circle {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.25;
-            transition: transform 0.3s ease-out;
-        }
-
-        .parallax-circle-1 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
-            top: 5%;
-            left: 5%;
-        }
-
-        .parallax-circle-2 {
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
-            top: 55%;
-            right: 5%;
-        }
-
-        body.light-mode .parallax-circle {
-            opacity: 0.15;
-        }
-
-        /* Magnetic buttons effect */
-        .nav-item {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Ripple effect */
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transform: scale(0);
-            animation: ripple-animation 0.6s ease-out;
-            pointer-events: none;
-        }
-
-        @keyframes ripple-animation {
-            to {
-                transform: scale(4);
-                opacity: 0;
+        /* ========== Responsive ========== */
+        @media (max-width: 640px) {
+            .main-container {
+                padding: 1.5rem 1rem 5rem;
             }
-        }
 
-        /* Subtle hover for skills - no distracting float animation */
-
-        /* Tilt effect for cards */
-        .project-card {
-            transform-style: preserve-3d;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .project-card-inner {
-            transform: translateZ(20px);
-        }
-
-        /* Scroll reveal animation */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Smooth link hover with underline animation */
-        .email a {
-            position: relative;
-            text-decoration: none;
-            color: var(--text-secondary);
-            transition: color 0.3s ease;
-        }
-
-        .email a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
-            transition: width 0.3s ease;
-        }
-
-        .email a:hover {
-            color: var(--text-primary);
-        }
-
-        .email a:hover::after {
-            width: 100%;
-        }
-
-        /* Clean profile image hover - no pulse animation */
-
-        /* Stagger animation for education items */
-        .education-item {
-            animation: fadeInLeft 0.6s ease both;
-        }
-
-        .education-item:nth-child(1) { animation-delay: 0.1s; }
-        .education-item:nth-child(2) { animation-delay: 0.2s; }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
+            .hero-text h1 {
+                font-size: 1.75rem;
             }
-            to {
-                opacity: 1;
-                transform: translateX(0);
+
+            .education-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .education-year {
+                align-self: flex-start;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% 1rem;
+                padding: 1.5rem;
+            }
+
+            .bottom-nav {
+                width: calc(100% - 2rem);
+                justify-content: space-around;
+            }
+
+            .nav-item {
+                padding: 0.4rem 0.5rem;
             }
         }
 
         /* Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: var(--glass-bg); }
-        ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container { padding: 1rem; }
-            .header-card { padding: 2rem; }
-            .name { font-size: 2rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .modal-content { margin: 10% 1rem; padding: 2rem; }
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
     </style>
 </head>
 <body>
-    <!-- Cursor Glow Effect -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- Scroll Progress Indicator -->
+    <!-- Scroll Progress -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- Parallax Background Elements -->
-    <div class="parallax-bg">
-        <div class="parallax-circle parallax-circle-1"></div>
-        <div class="parallax-circle parallax-circle-2"></div>
-    </div>
-
-    <!-- Bottom Navigation Bar -->
-    <div class="bottom-nav glass-panel">
-        <div class="nav-item" id="homeBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#top" class="nav-item active" data-section="hero">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
             <span class="nav-label">Home</span>
-        </div>
-        
-        <div class="nav-divider"></div>
-        
-        <div class="nav-item" id="projectsBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </a>
+
+        <a href="#research" class="nav-item" data-section="research">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+            <span class="nav-label">Research</span>
+        </a>
+
+        <a href="#projects" class="nav-item" data-section="projects">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
             </svg>
             <span class="nav-label">Projects</span>
-        </div>
-        
+        </a>
+
         <div class="nav-divider"></div>
-        
+
         <a href="https://www.linkedin.com/in/po-yu-tseng-ab3a49275/" target="_blank" class="nav-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
             <span class="nav-label">LinkedIn</span>
         </a>
-        
-        <div class="nav-divider"></div>
-        
+
         <a href="https://github.com/a32751342" target="_blank" class="nav-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
             </svg>
             <span class="nav-label">GitHub</span>
         </a>
-        
-        <div class="nav-divider nav-divider-major"></div>
-        
-        <div class="nav-item" id="themeToggle">
-            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" id="themeToggle">
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
             <span class="nav-label">Theme</span>
-        </div>
-    </div>
+        </button>
+    </nav>
 
-    <div class="container">
-        <!-- Header -->
-        <div class="header-card glass-panel">
-            <img src="https://ui-avatars.com/api/?name=Po+Yu+Tseng&size=180&background=b43c78&color=fff&bold=true&format=svg" alt="Profile Picture" class="profile-image">
-            <h1 class="name">Po-Yu Tseng (曾柏瑜)</h1>
-            <p class="title">Computer Science Graduate Student</p>
-            <p class="bio">
-                Specializing in Computer Vision and Sports Analytics, committed to developing innovative visual analysis systems.<br>
-                I believe technology should serve people and look forward to collaborating with partners to build outstanding 
-            </p>
-            <p class="email">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="email-icon icon-stroke">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                <a href="mailto:zxc1112508@gmail.com">zxc1112508@gmail.com</a>
-            </p>
-        </div>
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero" id="top">
+            <div class="hero-content">
+                <img src="https://ui-avatars.com/api/?name=Po+Yu+Tseng&size=180&background=4f46e5&color=fff&bold=true&format=svg" alt="Po-Yu Tseng" class="profile-image">
+
+                <div class="hero-text">
+                    <h1>Po-Yu Tseng <span style="color: var(--text-secondary); font-weight: 400;">(曾柏瑜)</span></h1>
+                    <p class="subtitle">Computer Science Graduate Student</p>
+                    <p class="bio">
+                        Specializing in <strong>Computer Vision</strong> and <strong>Sports Analytics</strong>.
+                        My research focuses on developing intelligent visual analysis systems for baseball performance evaluation.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary" id="downloadCV">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            Download CV
+                        </a>
+                        <a href="mailto:zxc1112508@gmail.com" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Education Section -->
-        <h2 class="section-title">Education</h2>
-        <div class="education-container glass-panel">
-            <div class="education-item">
-                <div class="education-content">
-                    <div class="education-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-stroke">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                        </svg>
-                    </div>
-                    <div class="education-info">
-                        <div class="education-degree">Master's Degree</div>
-                        <div class="education-school">Southern Taiwan University of Science and Technology</div>
-                        <div class="education-major">Computer Science and Information Engineering</div>
-                    </div>
-                </div>
-                <div class="education-year">2024 - 2026</div>
-            </div>
-            
-            <div class="education-item">
-                <div class="education-content">
-                    <div class="education-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-stroke">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                        </svg>
-                    </div>
-                    <div class="education-info">
-                        <div class="education-degree">Bachelor's Degree</div>
-                        <div class="education-school">Southern Taiwan University of Science and Technology</div>
-                        <div class="education-major">Computer Science and Information Engineering</div>
-                    </div>
-                </div>
-                <div class="education-year">2020 - 2024</div>
-            </div>
-        </div>
-
-        <!-- Skills -->
-        <h2 class="section-title">Expertise & Technologies</h2>
-        <div class="skills-container glass-panel">
-            <div class="skill-category">
-                <h3>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon icon-stroke">
-                        <circle cx="12" cy="12" r="10"/>
-                        <circle cx="12" cy="12" r="6"/>
-                        <circle cx="12" cy="12" r="2"/>
-                    </svg>
-                    Expertise
-                </h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Computer Vision</span>
-                    <span class="skill-tag">Deep Learning</span>
-                    <span class="skill-tag">Sports Analytics</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon icon-stroke">
-                        <polyline points="16 18 22 12 16 6"/>
-                        <polyline points="8 6 2 12 8 18"/>
-                    </svg>
-                    Programming Languages
-                </h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">C++</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon icon-stroke">
-                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                    </svg>
-                    Frameworks & Tools
-                </h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">OpenCV</span>
-                    <span class="skill-tag">YOLO</span>
-                    <span class="skill-tag">PyTorch</span>
-                    <span class="skill-tag">PyQt</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="category-icon icon-stroke">
-                        <line x1="12" y1="1" x2="12" y2="23"/>
-                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                    </svg>
-                    Other Skills
-                </h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Real-time Processing</span>
-                    <span class="skill-tag">3D Reconstruction</span>
-                    <span class="skill-tag">Signal Processing</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Projects Page Container -->
-    <div class="projects-page" id="projectsPage">
-        <div class="container">
-            <!-- Back to Home Button -->
-            <div class="back-button" id="backBtn">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-stroke">
-                    <line x1="19" y1="12" x2="5" y2="12"/>
-                    <polyline points="12 19 5 12 12 5"/>
+        <section id="education">
+            <div class="section-header">
+                <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
                 </svg>
-                <span>Back to Home</span>
+                <h2>Education</h2>
             </div>
 
-            <!-- Projects -->
-            <h2 class="section-title">Projects</h2>
+            <div class="card">
+                <div class="education-list">
+                    <div class="education-item">
+                        <div class="education-content">
+                            <div class="education-degree">Master of Science in Computer Science</div>
+                            <div class="education-school">Southern Taiwan University of Science and Technology</div>
+                            <div class="education-major">Focus: Computer Vision & Sports Analytics</div>
+                        </div>
+                        <span class="education-year">2024 - 2026</span>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-content">
+                            <div class="education-degree">Bachelor of Science in Computer Science</div>
+                            <div class="education-school">Southern Taiwan University of Science and Technology</div>
+                            <div class="education-major">Department of Computer Science and Information Engineering</div>
+                        </div>
+                        <span class="education-year">2020 - 2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section id="research">
+            <div class="section-header">
+                <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+                <h2>Research</h2>
+            </div>
+
+            <div class="research-card card">
+                <span class="research-status status-ongoing">Ongoing Research</span>
+                <h3 class="research-title">Computer Vision-Based Baseball Swing Analysis System</h3>
+                <p class="research-description">
+                    Developing an intelligent analysis system similar to MLB Statcast using computer vision and deep learning.
+                    The system tracks bat and ball trajectories to calculate key metrics including exit velocity, launch angle,
+                    and bat tilt angle for player performance evaluation.
+                </p>
+                <div class="research-tags">
+                    <span class="research-tag">Computer Vision</span>
+                    <span class="research-tag">Deep Learning</span>
+                    <span class="research-tag">YOLO</span>
+                    <span class="research-tag">Object Tracking</span>
+                    <span class="research-tag">Sports Analytics</span>
+                </div>
+            </div>
+
+            <div class="research-card card" style="margin-top: 1rem;">
+                <span class="research-status status-completed">Completed</span>
+                <h3 class="research-title">High-Speed Object Detection and Tracking for Sports Applications</h3>
+                <p class="research-description">
+                    Implemented real-time multi-object tracking system capable of processing 240 FPS video
+                    for accurate detection of fast-moving objects in sports scenarios.
+                </p>
+                <div class="research-tags">
+                    <span class="research-tag">YOLOv8</span>
+                    <span class="research-tag">OpenCV</span>
+                    <span class="research-tag">Real-time Processing</span>
+                    <span class="research-tag">CUDA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="section-header">
+                <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                </svg>
+                <h2>Technical Skills</h2>
+            </div>
+
+            <div class="card">
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Expertise</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Computer Vision</span>
+                            <span class="skill-tag">Deep Learning</span>
+                            <span class="skill-tag">Sports Analytics</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Languages</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C++</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Frameworks</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">YOLO</span>
+                            <span class="skill-tag">PyTorch</span>
+                            <span class="skill-tag">PyQt</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Other</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Real-time Processing</span>
+                            <span class="skill-tag">3D Reconstruction</span>
+                            <span class="skill-tag">Signal Processing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                <h2>Projects</h2>
+            </div>
+
             <div class="projects-grid">
-                <div class="project-card" onclick="openModal('project1')">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    <h3>Baseball Swing Analysis System</h3>
-                    <p>Analyzing baseball swing motions using computer vision technology to calculate key metrics such as exit velocity and launch angle.</p>
-                    <div class="project-card-tech-tags">
-                        <span class="project-card-tech-tag">Python</span>
-                        <span class="project-card-tech-tag">OpenCV</span>
-                        <span class="project-card-tech-tag">YOLO</span>
-                        <span class="project-card-tech-tag">PyQt6</span>
-                        <span class="project-card-tech-tag">240 FPS</span>
+                <div class="project-card card" onclick="openModal('project1')">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Baseball Swing Analysis
+                    </h3>
+                    <p>Computer vision system analyzing baseball swing motions to calculate exit velocity, launch angle, and bat tilt angle.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">OpenCV</span>
+                        <span class="project-tag">YOLO</span>
+                        <span class="project-tag">PyQt6</span>
+                        <span class="project-tag">240 FPS</span>
                     </div>
                 </div>
 
-                <div class="project-card" onclick="openModal('project2')">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    <h3>Real-time Object Tracking System</h3>
-                    <p>High-speed object detection and tracking system based on YOLO models, supporting simultaneous multi-target tracking.</p>
-                    <div class="project-card-tech-tags">
-                        <span class="project-card-tech-tag">YOLOv8</span>
-                        <span class="project-card-tech-tag">OpenCV</span>
-                        <span class="project-card-tech-tag">Multi-object Tracking</span>
-                        <span class="project-card-tech-tag">CUDA</span>
-                        <span class="project-card-tech-tag">Python</span>
+                <div class="project-card card" onclick="openModal('project2')">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        Real-time Object Tracking
+                    </h3>
+                    <p>High-speed object detection and tracking system based on YOLO models, supporting multi-target tracking.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">YOLOv8</span>
+                        <span class="project-tag">OpenCV</span>
+                        <span class="project-tag">CUDA</span>
+                        <span class="project-tag">Multi-object</span>
                     </div>
                 </div>
 
-                <div class="project-card" onclick="openModal('project3')">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    <h3>Image Analysis Platform</h3>
-                    <p>Integrated visual analysis platform with multiple image processing algorithms, providing comprehensive data analysis tools.</p>
-                    <div class="project-card-tech-tags">
-                        <span class="project-card-tech-tag">PyQt6</span>
-                        <span class="project-card-tech-tag">OpenCV</span>
-                        <span class="project-card-tech-tag">Matplotlib</span>
-                        <span class="project-card-tech-tag">HTML/Bootstrap</span>
-                        <span class="project-card-tech-tag">SQLite</span>
+                <div class="project-card card" onclick="openModal('project3')">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        Image Analysis Platform
+                    </h3>
+                    <p>Integrated visual analysis platform with multiple image processing algorithms and data analysis tools.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PyQt6</span>
+                        <span class="project-tag">OpenCV</span>
+                        <span class="project-tag">Matplotlib</span>
+                        <span class="project-tag">SQLite</span>
                     </div>
                 </div>
 
-                <div class="project-card" onclick="openModal('project4')">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="project-icon">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    <h3>3D Trajectory Reconstruction</h3>
-                    <p>Reconstructing 3D object motion trajectories from 2D videos, applied to sports science analysis.</p>
-                    <div class="project-card-tech-tags">
-                        <span class="project-card-tech-tag">Monocular Depth</span>
-                        <span class="project-card-tech-tag">MATLAB</span>
-                        <span class="project-card-tech-tag">Python</span>
-                        <span class="project-card-tech-tag">Machine Learning</span>
-                        <span class="project-card-tech-tag">Physics Model</span>
+                <div class="project-card card" onclick="openModal('project4')">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+                        </svg>
+                        3D Trajectory Reconstruction
+                    </h3>
+                    <p>Reconstructing 3D object motion trajectories from 2D videos for sports science analysis.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Monocular Depth</span>
+                        <span class="project-tag">MATLAB</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">ML</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <!-- Modals -->
     <div id="project1" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('project1')">&times;</span>
-            <h2>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-                Baseball Swing Analysis System
-            </h2>
-            
-            <h3>Project Objective</h3>
-            <p>Develop a baseball swing analysis system similar to MLB Statcast, using computer vision technology to precisely track the movement trajectories of bat and ball, calculating key metrics such as exit velocity, launch angle, and bat tilt angle to help players improve their hitting technique.</p>
-            
-            <h3>Project Achievements</h3>
-            <img src="https://via.placeholder.com/600x400?text=Baseball+Analysis+Demo" alt="Project Demo" class="project-image">
-            <p>Successfully implemented real-time bat tilt angle calculation, bat-ball contact point detection, and exit velocity and launch angle analysis with over 95% accuracy. The system has been applied in actual training scenarios, helping multiple players improve their hitting performance.</p>
+            <div class="modal-header">
+                <h2>Baseball Swing Analysis System</h2>
+                <button class="close-btn" onclick="closeModal('project1')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <h3>Project Overview</h3>
+            <p>A baseball swing analysis system similar to MLB Statcast, using computer vision technology to precisely track bat and ball movement trajectories, calculating key metrics to help players improve their hitting technique.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li>Real-time bat tilt angle calculation</li>
+                <li>Bat-ball contact point detection</li>
+                <li>Exit velocity and launch angle analysis</li>
+                <li>Over 95% tracking accuracy</li>
+                <li>Support for 240 FPS high-speed video processing</li>
+            </ul>
+
+            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Baseball+Analysis+Demo" alt="Project Demo" class="project-image">
+
+            <h3>Technologies Used</h3>
+            <p>Python, OpenCV, YOLOv8, PyQt6, NumPy, CUDA acceleration</p>
         </div>
     </div>
 
     <div id="project2" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('project2')">&times;</span>
-            <h2>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-                Real-time Object Tracking System
-            </h2>
-            
-            <h3>Project Objective</h3>
-            <p>Build a high-performance real-time object detection and tracking system capable of simultaneously tracking multiple target objects, applicable to sports analysis, surveillance systems, and other fields.</p>
-            
-            <h3>Project Achievements</h3>
-            <img src="https://via.placeholder.com/600x400?text=Object+Tracking+Demo" alt="Project Demo" class="project-image">
-            <p>Achieved 60 FPS real-time tracking performance, supporting simultaneous tracking of 20+ objects with 92% tracking accuracy, successfully applied in actual projects.</p>
+            <div class="modal-header">
+                <h2>Real-time Object Tracking System</h2>
+                <button class="close-btn" onclick="closeModal('project2')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <h3>Project Overview</h3>
+            <p>A high-performance real-time object detection and tracking system capable of simultaneously tracking multiple target objects, applicable to sports analysis, surveillance systems, and other fields.</p>
+
+            <h3>Key Achievements</h3>
+            <ul>
+                <li>60 FPS real-time tracking performance</li>
+                <li>Support for 20+ simultaneous object tracking</li>
+                <li>92% tracking accuracy</li>
+                <li>GPU-accelerated processing pipeline</li>
+            </ul>
+
+            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Object+Tracking+Demo" alt="Project Demo" class="project-image">
+
+            <h3>Technologies Used</h3>
+            <p>YOLOv8, OpenCV, CUDA, DeepSORT, Python</p>
         </div>
     </div>
 
     <div id="project3" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('project3')">&times;</span>
-            <h2>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-                Image Analysis Platform
-            </h2>
-            
-            <h3>Project Objective</h3>
-            <p>Develop an integrated image analysis platform providing various image processing tools and visual analysis functions, enabling users to quickly perform video analysis and data extraction.</p>
-            
-            <h3>Project Achievements</h3>
-            <img src="https://via.placeholder.com/600x400?text=Analysis+Platform+Demo" alt="Project Demo" class="project-image">
-            <p>Established a complete image analysis workflow, from video import, processing, analysis to report generation, fully automated, significantly improving analysis efficiency by 70%.</p>
+            <div class="modal-header">
+                <h2>Image Analysis Platform</h2>
+                <button class="close-btn" onclick="closeModal('project3')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <h3>Project Overview</h3>
+            <p>An integrated image analysis platform providing various image processing tools and visual analysis functions, enabling users to quickly perform video analysis and data extraction.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li>Complete image analysis workflow</li>
+                <li>Automated report generation</li>
+                <li>70% improvement in analysis efficiency</li>
+                <li>User-friendly GUI interface</li>
+            </ul>
+
+            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Analysis+Platform+Demo" alt="Project Demo" class="project-image">
+
+            <h3>Technologies Used</h3>
+            <p>PyQt6, OpenCV, Matplotlib, SQLite, HTML/Bootstrap</p>
         </div>
     </div>
 
     <div id="project4" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('project4')">&times;</span>
-            <h2>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="modal-title-icon">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-                3D Trajectory Reconstruction
-            </h2>
-            
-            <h3>Project Objective</h3>
+            <div class="modal-header">
+                <h2>3D Trajectory Reconstruction</h2>
+                <button class="close-btn" onclick="closeModal('project4')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <h3>Project Overview</h3>
             <p>Reconstruct the 3D motion trajectory of objects from a single 2D video, applied to sports science analysis and biomechanics research.</p>
-            
-            <h3>Project Achievements</h3>
-            <img src="https://via.placeholder.com/600x400?text=3D+Reconstruction+Demo" alt="Project Demo" class="project-image">
-            <p>Successfully reconstructed 3D trajectories from 2D videos with error controlled within 5%, providing more accurate spatial information for sports analysis.</p>
+
+            <h3>Key Achievements</h3>
+            <ul>
+                <li>3D trajectory reconstruction from 2D video</li>
+                <li>Error controlled within 5%</li>
+                <li>Physics-based motion modeling</li>
+                <li>Application in baseball trajectory analysis</li>
+            </ul>
+
+            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=3D+Reconstruction+Demo" alt="Project Demo" class="project-image">
+
+            <h3>Technologies Used</h3>
+            <p>MATLAB, Python, Monocular Depth Estimation, Physics Simulation</p>
         </div>
     </div>
 
     <script>
-        // DOM Elements
-        const themeIcon = document.getElementById('theme-icon');
-        const projectsPage = document.getElementById('projectsPage');
-        const cursorGlow = document.getElementById('cursorGlow');
-        const scrollProgress = document.getElementById('scrollProgress');
-
-        // Theme icon SVG content
-        const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-        const SUN_ICON = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-
-        // Helper to set body overflow
-        function setBodyScroll(scrollable) {
-            document.body.style.overflow = scrollable ? 'auto' : 'hidden';
-        }
-
-        // Helper to close projects page
-        function closeProjectsPage() {
-            if (projectsPage?.classList.contains('active')) {
-                projectsPage.classList.remove('active');
-                setBodyScroll(true);
-            }
-        }
-
         // Theme Toggle
-        document.getElementById('themeToggle').addEventListener('click', function() {
-            const isLightMode = document.body.classList.toggle('light-mode');
-            themeIcon.innerHTML = isLightMode ? SUN_ICON : MOON_ICON;
-            themeIcon.classList.toggle('icon-stroke', isLightMode);
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        const moonPath = '<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+        const sunPath = '<circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            themeIcon.innerHTML = document.body.classList.contains('light-mode') ? sunPath : moonPath;
         });
 
-        // Home Button - Scroll to Top
-        document.getElementById('homeBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            closeProjectsPage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Scroll Progress
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
         });
 
-        // Projects Button - Navigate to Projects Page
-        document.getElementById('projectsBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            projectsPage.classList.add('active');
-            setBodyScroll(false);
-            window.scrollTo(0, 0);
-        });
+        // Navigation Active State
+        const navItems = document.querySelectorAll('.nav-item[data-section]');
+        const sections = document.querySelectorAll('section[id]');
 
-        // Back Button - Return to Home
-        document.getElementById('backBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            closeProjectsPage();
+        window.addEventListener('scroll', () => {
+            let current = 'hero';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // Handle hero section
+            if (window.scrollY < 200) current = 'hero';
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === current ||
+                    (current === 'hero' && item.dataset.section === 'hero') ||
+                    (current === 'top' && item.dataset.section === 'hero')) {
+                    item.classList.add('active');
+                }
+            });
         });
 
         // Modal Functions
         function openModal(modalId) {
             document.getElementById(modalId).style.display = 'block';
-            setBodyScroll(false);
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal(modalId) {
             document.getElementById(modalId).style.display = 'none';
-            setBodyScroll(true);
+            document.body.style.overflow = 'auto';
         }
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-                setBodyScroll(true);
-            }
-        };
-
-        // Close modal with ESC key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                document.querySelectorAll('.modal').forEach(modal => modal.style.display = 'none');
-                setBodyScroll(true);
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
             }
         });
 
-        // ========== Micro-Interactions ==========
-
-        // 1. Cursor Glow Follow Effect
-        let mouseX = 0, mouseY = 0;
-        let glowX = 0, glowY = 0;
-        const glowSpeed = 0.15;
-
-        document.addEventListener('mousemove', function(e) {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorGlow.style.opacity = '1';
-        });
-
-        document.addEventListener('mouseleave', function() {
-            cursorGlow.style.opacity = '0';
-        });
-
-        function animateCursorGlow() {
-            glowX += (mouseX - glowX) * glowSpeed;
-            glowY += (mouseY - glowY) * glowSpeed;
-            cursorGlow.style.left = glowX + 'px';
-            cursorGlow.style.top = glowY + 'px';
-            requestAnimationFrame(animateCursorGlow);
-        }
-        animateCursorGlow();
-
-        // 2. Scroll Progress Indicator
-        function updateScrollProgress() {
-            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (window.scrollY / windowHeight) * 100;
-            scrollProgress.style.width = scrolled + '%';
-        }
-
-        window.addEventListener('scroll', updateScrollProgress);
-
-        // 3. Parallax Effect
-        const parallaxCircles = document.querySelectorAll('.parallax-circle');
-
-        document.addEventListener('mousemove', function(e) {
-            const mouseXPercent = (e.clientX / window.innerWidth) - 0.5;
-            const mouseYPercent = (e.clientY / window.innerHeight) - 0.5;
-
-            parallaxCircles.forEach((circle, index) => {
-                const speed = (index + 1) * 20;
-                const x = mouseXPercent * speed;
-                const y = mouseYPercent * speed;
-                circle.style.transform = `translate(${x}px, ${y}px)`;
-            });
-        });
-
-        // 4. Nav items (simplified - no magnetic effect for professional look)
-        const navItems = document.querySelectorAll('.nav-item');
-
-        // 5. Ripple Effect on Click
-        function createRipple(event) {
-            const button = event.currentTarget;
-            const rect = button.getBoundingClientRect();
-
-            const ripple = document.createElement('span');
-            ripple.classList.add('ripple');
-
-            const size = Math.max(rect.width, rect.height);
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = event.clientX - rect.left - size / 2 + 'px';
-            ripple.style.top = event.clientY - rect.top - size / 2 + 'px';
-
-            button.style.position = 'relative';
-            button.style.overflow = 'hidden';
-            button.appendChild(ripple);
-
-            setTimeout(() => ripple.remove(), 600);
-        }
-
-        // Add ripple to all nav items and project cards
-        navItems.forEach(item => item.addEventListener('click', createRipple));
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', createRipple);
-        });
-
-        // 6. Scroll Reveal Animation
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.header-card, .education-container, .skills-container');
-
-            reveals.forEach(element => {
-                element.classList.add('scroll-reveal');
-
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('revealed');
-                }
-            });
-        }
-
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Initial check
-
-        // 7. Subtle hover effect for Project Cards (removed 3D tilt for cleaner look)
-
-        // 8. Smooth Scroll for Navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // 9. Add hover sound effect (optional - uncomment if desired)
-        /*
-        const hoverSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTcIGWi77eaeTRAMUKXi8LljHAQ6ktHyvWIUBzB5w/Dn');
-
-        navItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                hoverSound.currentTime = 0;
-                hoverSound.play().catch(() => {});
-            });
-        });
-        */
-
-        // 10. Keyboard Navigation Enhancement
-        let focusIndex = 0;
-        const focusableElements = [...navItems];
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Tab') {
-                e.preventDefault();
-                focusIndex = (focusIndex + (e.shiftKey ? -1 : 1) + focusableElements.length) % focusableElements.length;
-                focusableElements[focusIndex].focus();
+        // Close modal with ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
             }
         });
 
-        // Make navigation items focusable
-        navItems.forEach(item => {
-            item.setAttribute('tabindex', '0');
-            item.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    item.click();
-                }
-            });
+        // CV Download (placeholder - replace with actual CV link)
+        document.getElementById('downloadCV').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('CV download link will be added here. Please upload your CV file and update the link.');
+            // Replace with: window.open('your-cv-url.pdf', '_blank');
         });
-
-        // 11. Performance optimization - Throttle scroll and mousemove events
-        function throttle(func, wait) {
-            let timeout;
-            return function executedFunction(...args) {
-                const later = () => {
-                    clearTimeout(timeout);
-                    func(...args);
-                };
-                clearTimeout(timeout);
-                timeout = setTimeout(later, wait);
-            };
-        }
-
-        // Apply throttling to expensive operations
-        window.addEventListener('scroll', throttle(updateScrollProgress, 10));
-        window.addEventListener('scroll', throttle(revealOnScroll, 100));
-
-        // Micro-interactions initialized
     </script>
 </body>
 </html>
