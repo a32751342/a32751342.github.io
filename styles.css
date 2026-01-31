@@ -116,6 +116,23 @@ body {
     color: var(--accent-primary);
     font-weight: 500;
     margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    animation: typewriter 2s steps(35) 0.5s forwards, blink 0.75s step-end infinite;
+    white-space: nowrap;
+    border-right: 3px solid var(--accent-primary);
+    max-width: 0;
+}
+
+@keyframes typewriter {
+    from { max-width: 0; }
+    to { max-width: 100%; }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--accent-primary); }
 }
 
 .hero-text .bio {
