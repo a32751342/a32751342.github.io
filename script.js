@@ -111,3 +111,6 @@ const observer = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll('.fade-in-section').forEach(section => {
     observer.observe(section);
 });
+
+// Set current year in footer
+document.getElementById('current-year').textContent = new Date().getFullYear();
