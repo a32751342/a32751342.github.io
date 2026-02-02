@@ -19,9 +19,48 @@
     <meta property="og:description"
         content="Computer Science Graduate Student specializing in Computer Vision and Sports Analytics.">
     <meta property="og:url" content="https://a32751342.github.io">
+    <meta property="og:image" content="https://a32751342.github.io/assets/Profile photo.jpg">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Po-Yu Tseng",
+        "alternateName": "曾柏瑜",
+        "jobTitle": "Computer Science Graduate Student",
+        "description": "Specializing in Computer Vision and Sports Analytics",
+        "url": "https://a32751342.github.io",
+        "image": "https://a32751342.github.io/assets/Profile photo.jpg",
+        "email": "zxc1112508@gmail.com",
+        "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Southern Taiwan University of Science and Technology"
+        },
+        "knowsAbout": [
+            "Computer Vision",
+            "Deep Learning",
+            "Sports Analytics",
+            "YOLO",
+            "OpenCV",
+            "PyTorch",
+            "Python"
+        ],
+        "sameAs": [
+            "https://www.linkedin.com/in/po-yu-tseng-ab3a49275/",
+            "https://github.com/a32751342"
+        ]
+    }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%236366f1'/%3E%3Cpath d='M35 30L15 50L35 70M65 30L85 50L65 70M55 25L45 75' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%234f46e5'/%3E%3Cpath d='M35 30L15 50L35 70M65 30L85 50L65 70M55 25L45 75' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%236366f1'/%3E%3Cpath d='M35 30L15 50L35 70M65 30L85 50L65 70M55 25L45 75' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%236366f1'/%3E%3Cpath d='M35 30L15 50L35 70M65 30L85 50L65 70M55 25L45 75' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: Inter -->
@@ -89,7 +128,7 @@
         <!-- Hero Section -->
         <section class="hero fade-in-section" id="top">
             <div class="hero-content">
-                <img src="https://ui-avatars.com/api/?name=Po+Yu+Tseng&size=180&background=4f46e5&color=fff&bold=true&format=svg"
+                <img src="assets/Profile photo.jpg"
                     alt="Po-Yu Tseng" class="profile-image">
 
                 <div class="hero-text">
@@ -102,13 +141,18 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="assets/resume.pdf" class="btn btn-primary" download>
+                        <a href="assets/resume.pdf" class="btn btn-primary" id="downloadCV" download>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2">
+                                stroke="currentColor" stroke-width="2" class="download-icon">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
-                            Download CV
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2" class="loading-spinner" style="display: none;">
+                                <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+                            </svg>
+                            <span class="btn-text">Download CV</span>
                         </a>
                         <a href="mailto:zxc1112508@gmail.com" class="btn btn-outline">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -407,6 +451,10 @@
 
             <h3>Technologies Used</h3>
             <p>Python, OpenCV, YOLOv8, PyQt6, NumPy, CUDA acceleration</p>
+
+            <!-- TODO: Replace placeholder with real project screenshot
+                 Upload your screenshot to: assets/projects/baseball-analysis.jpg
+                 Then replace the src below -->
         </div>
     </div>
 
@@ -439,6 +487,10 @@
 
             <h3>Technologies Used</h3>
             <p>YOLOv8, OpenCV, CUDA, DeepSORT, Python</p>
+
+            <!-- TODO: Replace placeholder with real project screenshot
+                 Upload your screenshot to: assets/projects/object-tracking.jpg
+                 Then replace the src below -->
         </div>
     </div>
 
@@ -471,6 +523,10 @@
 
             <h3>Technologies Used</h3>
             <p>PyQt6, OpenCV, Matplotlib, SQLite, HTML/Bootstrap</p>
+
+            <!-- TODO: Replace placeholder with real project screenshot
+                 Upload your screenshot to: assets/projects/image-analysis.jpg
+                 Then replace the src below -->
         </div>
     </div>
 
@@ -503,6 +559,10 @@
 
             <h3>Technologies Used</h3>
             <p>MATLAB, Python, Monocular Depth Estimation, Physics Simulation</p>
+
+            <!-- TODO: Replace placeholder with real project screenshot
+                 Upload your screenshot to: assets/projects/3d-reconstruction.jpg
+                 Then replace the src below -->
         </div>
     </div>
 

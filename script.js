@@ -114,3 +114,27 @@ document.querySelectorAll('.fade-in-section').forEach(section => {
 
 // Set current year in footer
 document.getElementById('current-year').textContent = new Date().getFullYear();
+
+// Download CV with loading state
+const downloadCVBtn = document.getElementById('downloadCV');
+if (downloadCVBtn) {
+    downloadCVBtn.addEventListener('click', function(e) {
+        const downloadIcon = this.querySelector('.download-icon');
+        const loadingSpinner = this.querySelector('.loading-spinner');
+        const btnText = this.querySelector('.btn-text');
+
+        // Show loading state
+        this.classList.add('loading');
+        downloadIcon.style.display = 'none';
+        loadingSpinner.style.display = 'block';
+        btnText.textContent = 'Downloading...';
+
+        // Reset after 2 seconds (simulating download)
+        setTimeout(() => {
+            this.classList.remove('loading');
+            downloadIcon.style.display = 'block';
+            loadingSpinner.style.display = 'none';
+            btnText.textContent = 'Download CV';
+        }, 2000);
+    });
+}
