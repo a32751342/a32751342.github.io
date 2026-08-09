@@ -94,15 +94,6 @@
             <span class="nav-label">Home</span>
         </a>
 
-        <a href="#research" class="nav-item" data-section="research">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-            </svg>
-            <span class="nav-label">Research</span>
-        </a>
-
         <a href="#projects" class="nav-item" data-section="projects">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
@@ -265,48 +256,6 @@
             </div>
         </section>
 
-        <!-- Research Section -->
-        <section id="research" class="fade-in-section">
-            <div class="section-header">
-                <span class="section-hash">#</span>
-                <h2>Research</h2>
-            </div>
-
-            <div class="research-card card">
-                <span class="research-status status-ongoing">Ongoing Research</span>
-                <h3 class="research-title">Computer Vision-Based Baseball Swing Analysis System</h3>
-                <p class="research-description">
-                    Developing an intelligent analysis system similar to MLB Statcast using computer vision and deep
-                    learning.
-                    The system tracks bat and ball trajectories to calculate key metrics including exit velocity, launch
-                    angle,
-                    and bat tilt angle for player performance evaluation.
-                </p>
-                <div class="research-tags">
-                    <span class="research-tag">Computer Vision</span>
-                    <span class="research-tag">Deep Learning</span>
-                    <span class="research-tag">YOLO</span>
-                    <span class="research-tag">Object Tracking</span>
-                    <span class="research-tag">Sports Analytics</span>
-                </div>
-            </div>
-
-            <div class="research-card card" style="margin-top: 1rem;">
-                <span class="research-status status-completed">Completed</span>
-                <h3 class="research-title">High-Speed Object Detection and Tracking for Sports Applications</h3>
-                <p class="research-description">
-                    Implemented real-time multi-object tracking system capable of processing 240 FPS video
-                    for accurate detection of fast-moving objects in sports scenarios.
-                </p>
-                <div class="research-tags">
-                    <span class="research-tag">YOLOv8</span>
-                    <span class="research-tag">OpenCV</span>
-                    <span class="research-tag">Real-time Processing</span>
-                    <span class="research-tag">CUDA</span>
-                </div>
-            </div>
-        </section>
-
         <!-- Skills Section -->
         <section id="skills" class="fade-in-section">
             <div class="section-header">
@@ -362,83 +311,160 @@
                 <h2>Projects</h2>
             </div>
 
-            <div class="projects-grid">
-                <div class="project-card card" onclick="openModal('project1')">
-                    <h3>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Baseball Swing Analysis
-                    </h3>
-                    <p>Computer vision system analyzing baseball swing motions to calculate exit velocity, launch angle,
-                        and bat tilt angle.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">OpenCV</span>
-                        <span class="project-tag">YOLO</span>
-                        <span class="project-tag">PyQt6</span>
-                        <span class="project-tag">240 FPS</span>
+            <div class="projects-list">
+                <div class="project-item card">
+                    <button class="project-header" onclick="toggleProject(this)" aria-expanded="false">
+                        <span class="project-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <span class="project-title">Baseball Swing Analysis</span>
+                        <span class="project-chevron">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="project-body-wrapper">
+                        <div class="project-body-inner">
+                            <div class="project-body">
+                                <p class="project-summary">A baseball swing analysis system similar to MLB Statcast, using
+                                    computer vision technology to precisely track bat and ball movement trajectories,
+                                    calculating key metrics to help players improve their hitting technique.</p>
+                                <ul class="project-features">
+                                    <li>Real-time bat tilt angle calculation</li>
+                                    <li>Bat-ball contact point detection</li>
+                                    <li>Exit velocity and launch angle analysis</li>
+                                    <li>Over 95% tracking accuracy</li>
+                                    <li>Support for 240 FPS high-speed video processing</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span class="project-tag">Python</span>
+                                    <span class="project-tag">OpenCV</span>
+                                    <span class="project-tag">YOLO</span>
+                                    <span class="project-tag">PyQt6</span>
+                                    <span class="project-tag">240 FPS</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card card" onclick="openModal('project2')">
-                    <h3>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                        Real-time Object Tracking
-                    </h3>
-                    <p>High-speed object detection and tracking system based on YOLO models, supporting multi-target
-                        tracking.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">YOLOv8</span>
-                        <span class="project-tag">OpenCV</span>
-                        <span class="project-tag">CUDA</span>
-                        <span class="project-tag">Multi-object</span>
+                <div class="project-item card">
+                    <button class="project-header" onclick="toggleProject(this)" aria-expanded="false">
+                        <span class="project-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </span>
+                        <span class="project-title">Real-time Object Tracking</span>
+                        <span class="project-chevron">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="project-body-wrapper">
+                        <div class="project-body-inner">
+                            <div class="project-body">
+                                <p class="project-summary">A high-performance real-time object detection and tracking
+                                    system capable of simultaneously tracking multiple target objects, applicable to
+                                    sports analysis, surveillance systems, and other fields.</p>
+                                <ul class="project-features">
+                                    <li>60 FPS real-time tracking performance</li>
+                                    <li>Support for 20+ simultaneous object tracking</li>
+                                    <li>92% tracking accuracy</li>
+                                    <li>GPU-accelerated processing pipeline</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span class="project-tag">YOLOv8</span>
+                                    <span class="project-tag">OpenCV</span>
+                                    <span class="project-tag">CUDA</span>
+                                    <span class="project-tag">Multi-object</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card card" onclick="openModal('project3')">
-                    <h3>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                        Image Analysis Platform
-                    </h3>
-                    <p>Integrated visual analysis platform with multiple image processing algorithms and data analysis
-                        tools.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">PyQt6</span>
-                        <span class="project-tag">OpenCV</span>
-                        <span class="project-tag">Matplotlib</span>
-                        <span class="project-tag">SQLite</span>
+                <div class="project-item card">
+                    <button class="project-header" onclick="toggleProject(this)" aria-expanded="false">
+                        <span class="project-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </span>
+                        <span class="project-title">Image Analysis Platform</span>
+                        <span class="project-chevron">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="project-body-wrapper">
+                        <div class="project-body-inner">
+                            <div class="project-body">
+                                <p class="project-summary">An integrated image analysis platform providing various image
+                                    processing tools and visual analysis functions, enabling users to quickly perform
+                                    video analysis and data extraction.</p>
+                                <ul class="project-features">
+                                    <li>Complete image analysis workflow</li>
+                                    <li>Automated report generation</li>
+                                    <li>70% improvement in analysis efficiency</li>
+                                    <li>User-friendly GUI interface</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span class="project-tag">PyQt6</span>
+                                    <span class="project-tag">OpenCV</span>
+                                    <span class="project-tag">Matplotlib</span>
+                                    <span class="project-tag">SQLite</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card card" onclick="openModal('project4')">
-                    <h3>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
-                        </svg>
-                        3D Trajectory Reconstruction
-                    </h3>
-                    <p>Reconstructing 3D object motion trajectories from 2D videos for sports science analysis.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Monocular Depth</span>
-                        <span class="project-tag">MATLAB</span>
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">ML</span>
+                <div class="project-item card">
+                    <button class="project-header" onclick="toggleProject(this)" aria-expanded="false">
+                        <span class="project-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                            </svg>
+                        </span>
+                        <span class="project-title">3D Trajectory Reconstruction</span>
+                        <span class="project-chevron">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="project-body-wrapper">
+                        <div class="project-body-inner">
+                            <div class="project-body">
+                                <p class="project-summary">Reconstruct the 3D motion trajectory of objects from a single
+                                    2D video, applied to sports science analysis and biomechanics research.</p>
+                                <ul class="project-features">
+                                    <li>3D trajectory reconstruction from 2D video</li>
+                                    <li>Error controlled within 5%</li>
+                                    <li>Physics-based motion modeling</li>
+                                    <li>Application in baseball trajectory analysis</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span class="project-tag">Monocular Depth</span>
+                                    <span class="project-tag">MATLAB</span>
+                                    <span class="project-tag">Python</span>
+                                    <span class="project-tag">ML</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -451,153 +477,6 @@
             <p>&copy; <span id="current-year">2026</span> Po-Yu Tseng. All rights reserved.</p>
         </footer>
     </main>
-
-    <!-- Modals -->
-    <div id="project1" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Baseball Swing Analysis System</h2>
-                <button class="close-btn" onclick="closeModal('project1')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <h3>Project Overview</h3>
-            <p>A baseball swing analysis system similar to MLB Statcast, using computer vision technology to precisely
-                track bat and ball movement trajectories, calculating key metrics to help players improve their hitting
-                technique.</p>
-
-            <h3>Key Features</h3>
-            <ul>
-                <li>Real-time bat tilt angle calculation</li>
-                <li>Bat-ball contact point detection</li>
-                <li>Exit velocity and launch angle analysis</li>
-                <li>Over 95% tracking accuracy</li>
-                <li>Support for 240 FPS high-speed video processing</li>
-            </ul>
-
-            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Baseball+Analysis+Demo" alt="Project Demo"
-                class="project-image">
-
-            <h3>Technologies Used</h3>
-            <p>Python, OpenCV, YOLOv8, PyQt6, NumPy, CUDA acceleration</p>
-
-            <!-- TODO: Replace placeholder with real project screenshot
-                 Upload your screenshot to: assets/projects/baseball-analysis.jpg
-                 Then replace the src below -->
-        </div>
-    </div>
-
-    <div id="project2" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Real-time Object Tracking System</h2>
-                <button class="close-btn" onclick="closeModal('project2')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <h3>Project Overview</h3>
-            <p>A high-performance real-time object detection and tracking system capable of simultaneously tracking
-                multiple target objects, applicable to sports analysis, surveillance systems, and other fields.</p>
-
-            <h3>Key Achievements</h3>
-            <ul>
-                <li>60 FPS real-time tracking performance</li>
-                <li>Support for 20+ simultaneous object tracking</li>
-                <li>92% tracking accuracy</li>
-                <li>GPU-accelerated processing pipeline</li>
-            </ul>
-
-            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Object+Tracking+Demo" alt="Project Demo"
-                class="project-image">
-
-            <h3>Technologies Used</h3>
-            <p>YOLOv8, OpenCV, CUDA, DeepSORT, Python</p>
-
-            <!-- TODO: Replace placeholder with real project screenshot
-                 Upload your screenshot to: assets/projects/object-tracking.jpg
-                 Then replace the src below -->
-        </div>
-    </div>
-
-    <div id="project3" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Image Analysis Platform</h2>
-                <button class="close-btn" onclick="closeModal('project3')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <h3>Project Overview</h3>
-            <p>An integrated image analysis platform providing various image processing tools and visual analysis
-                functions, enabling users to quickly perform video analysis and data extraction.</p>
-
-            <h3>Key Features</h3>
-            <ul>
-                <li>Complete image analysis workflow</li>
-                <li>Automated report generation</li>
-                <li>70% improvement in analysis efficiency</li>
-                <li>User-friendly GUI interface</li>
-            </ul>
-
-            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=Analysis+Platform+Demo" alt="Project Demo"
-                class="project-image">
-
-            <h3>Technologies Used</h3>
-            <p>PyQt6, OpenCV, Matplotlib, SQLite, HTML/Bootstrap</p>
-
-            <!-- TODO: Replace placeholder with real project screenshot
-                 Upload your screenshot to: assets/projects/image-analysis.jpg
-                 Then replace the src below -->
-        </div>
-    </div>
-
-    <div id="project4" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>3D Trajectory Reconstruction</h2>
-                <button class="close-btn" onclick="closeModal('project4')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <h3>Project Overview</h3>
-            <p>Reconstruct the 3D motion trajectory of objects from a single 2D video, applied to sports science
-                analysis and biomechanics research.</p>
-
-            <h3>Key Achievements</h3>
-            <ul>
-                <li>3D trajectory reconstruction from 2D video</li>
-                <li>Error controlled within 5%</li>
-                <li>Physics-based motion modeling</li>
-                <li>Application in baseball trajectory analysis</li>
-            </ul>
-
-            <img src="https://via.placeholder.com/600x340/1a1a2e/6366f1?text=3D+Reconstruction+Demo" alt="Project Demo"
-                class="project-image">
-
-            <h3>Technologies Used</h3>
-            <p>MATLAB, Python, Monocular Depth Estimation, Physics Simulation</p>
-
-            <!-- TODO: Replace placeholder with real project screenshot
-                 Upload your screenshot to: assets/projects/3d-reconstruction.jpg
-                 Then replace the src below -->
-        </div>
-    </div>
 
     <!-- External JavaScript -->
     <script src="script.js"></script>

@@ -45,34 +45,12 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Modal Functions
-function openModal(modalId) {
-    document.getElementById(modalId).style.display = 'block';
-    document.body.style.overflow = 'hidden';
+// Project Accordion
+function toggleProject(button) {
+    const item = button.closest('.project-item');
+    const isOpen = item.classList.toggle('open');
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 }
-
-function closeModal(modalId) {
-    document.getElementById(modalId).style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-
-// Close modal on outside click
-window.addEventListener('click', (e) => {
-    if (e.target.classList.contains('modal')) {
-        e.target.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
-});
-
-// Close modal with ESC
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.style.display = 'none';
-        });
-        document.body.style.overflow = 'auto';
-    }
-});
 
 // Back to Top Button
 const backToTopBtn = document.getElementById('backToTop');
