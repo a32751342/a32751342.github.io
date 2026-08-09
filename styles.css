@@ -827,6 +827,10 @@ a.overview-value:hover {
         font-size: 1.75rem;
     }
 
+    .hero-text .subtitle {
+        font-size: 0.85rem;
+    }
+
     .education-item {
         flex-direction: column;
         gap: 0.5rem;
