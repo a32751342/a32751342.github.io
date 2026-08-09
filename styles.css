@@ -518,13 +518,16 @@ a.overview-value:hover {
     gap: 2rem;
 }
 
-.skill-category h3 {
-    font-size: 0.8rem;
+.var-label {
+    font-size: 0.85rem;
     font-weight: 500;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-bottom: 1rem;
+}
+
+.var-close {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
 }
 
 .skill-tags {
