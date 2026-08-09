@@ -30,7 +30,6 @@
     --accent-primary: #6366f1;
     --accent-secondary: #8b5cf6;
     --accent-tertiary: #06b6d4;
-    --code-string: #22c55e;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -187,7 +186,7 @@ body {
 }
 
 .py-string {
-    color: var(--code-string);
+    color: var(--accent-primary);
 }
 
 .py-punct {
@@ -384,7 +383,7 @@ section:not(:last-child)::after {
 .overview-value {
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--code-string);
+    color: var(--accent-primary);
 }
 
 .overview-value a {
