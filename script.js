@@ -127,14 +127,27 @@ if (downloadCVBtn) {
         this.classList.add('loading');
         downloadIcon.style.display = 'none';
         loadingSpinner.style.display = 'block';
-        btnText.textContent = 'Downloading...';
+        btnText.textContent = 'downloading()...';
 
         // Reset after 2 seconds (simulating download)
         setTimeout(() => {
             this.classList.remove('loading');
             downloadIcon.style.display = 'block';
             loadingSpinner.style.display = 'none';
-            btnText.textContent = 'Download CV';
+            btnText.textContent = 'download_cv()';
         }, 2000);
     });
+}
+
+// Live local time (Overview section)
+const localTimeEl = document.getElementById('localTime');
+if (localTimeEl) {
+    const updateLocalTime = () => {
+        localTimeEl.textContent = new Date().toLocaleTimeString('en-GB', {
+            timeZone: 'Asia/Taipei',
+            hour12: false
+        });
+    };
+    updateLocalTime();
+    setInterval(updateLocalTime, 1000);
 }
