@@ -18,33 +18,6 @@ window.addEventListener('scroll', () => {
     scrollProgress.style.width = scrolled + '%';
 });
 
-// Navigation Active State
-const navItems = document.querySelectorAll('.nav-item[data-section]');
-const sections = document.querySelectorAll('section[id]');
-
-window.addEventListener('scroll', () => {
-    let current = 'hero';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        if (window.scrollY >= sectionTop) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    // Handle hero section
-    if (window.scrollY < 200) current = 'hero';
-
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.dataset.section === current ||
-            (current === 'hero' && item.dataset.section === 'hero') ||
-            (current === 'top' && item.dataset.section === 'hero')) {
-            item.classList.add('active');
-        }
-    });
-});
-
 // Project Accordion
 function toggleProject(button) {
     const item = button.closest('.project-item');
