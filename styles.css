@@ -363,76 +363,54 @@ section:not(:last-child)::after {
 }
 
 /* ========== Overview Section ========== */
-.overview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem 2rem;
+.overview-card .code-line {
+    margin-bottom: 0.5rem;
 }
 
-.overview-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.overview-label {
-    font-size: 0.8rem;
+.dict-block {
+    font-size: 0.9rem;
+    line-height: 2;
     color: var(--text-muted);
 }
 
-.overview-value {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--accent-primary);
+.dict-row {
+    padding-left: 1.5rem;
 }
 
-.overview-value a {
-    color: inherit;
+.dict-row-nested {
+    padding-left: 3rem;
+}
+
+.overview-value {
+    color: var(--accent-primary);
+    font-weight: 500;
     text-decoration: none;
     transition: color var(--transition-fast);
 }
 
-.overview-value a:hover {
-    color: var(--accent-primary);
-}
-
-.overview-time {
-    color: var(--text-primary);
+a.overview-value:hover {
+    text-decoration: underline;
 }
 
 .overview-hint {
     color: var(--text-muted);
     font-size: 0.8rem;
-    font-weight: 400;
+    margin-left: 0.5rem;
 }
 
-.social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+.cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 4px;
+    background: var(--accent-primary);
+    vertical-align: text-bottom;
+    animation: cursorBlink 1s step-end infinite;
 }
 
-.social-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    background: var(--bg-card);
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all var(--transition-fast);
-}
-
-.social-btn:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-    background: var(--bg-card-hover);
-    transform: translateY(-1px);
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
 }
 
 /* ========== About Section ========== */
